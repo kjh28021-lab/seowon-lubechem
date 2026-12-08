@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서원루브켐</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE: 믿음직한 현장 납품업체, 군더더기 없이 또렷하게
+   IDEA: 전단지와 같은 얼굴 — TECTYL 드럼의 흰색·로열블루, 어두운 네이비 바닥
+   PICTURE: 정품 드럼 사진 + 팔탄 거점에서 뻗는 납품 노선도
+   COLOUR/TYPE: 흰 바탕, 로열블루 #1d4ed8, 네이비 #0f172a / Noto Sans KR
+   LAYOUT: 상단 메뉴 → 히어로 → 강점 → 품목 → 브랜드 → 납품지역 → 문의 → 푸터 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1120);--ink:light-dark(#111827,#e5e7eb);--sub:light-dark(#4b5563,#a3acb9);--line:light-dark(#d9dee6,#273246);--blue:light-dark(#1d4ed8,#6b8ff5);--panel:light-dark(#eef2f7,#141d31);--navy:#0f172a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.2;margin:0 0 12px;font-weight:900;letter-spacing:-.5px;text-wrap:balance}
+.lead{color:var(--sub);margin:0 0 36px;max-width:640px}
+a{color:var(--blue)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:1280px;margin:0 auto;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900;letter-spacing:-.5px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;line-height:1.1}
+.logo small{font-size:10px;font-weight:500;color:var(--sub);letter-spacing:.5px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:6px}
+nav a:hover{background:var(--panel)}
+.hd .call{background:var(--blue);color:#fff;min-height:44px}
+@media(max-width:760px){nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none;padding:8px 10px}}
+</style>
+<header>
+<div class="hd">
+<a class="logo" href="#top">서원루브켐<small>한국하우톤 공식 대리점</small></a>
+<nav aria-label="주요 메뉴">
+<a href="#why">강점</a><a href="#products">취급 품목</a><a href="#brands">브랜드</a><a href="#area">납품 지역</a><a href="#contact">견적 문의</a>
+</nav>
+<a class="btn call" href="tel:010-8553-9500">010-8553-9500</a>
+</div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tag{display:flex;align-items:center;gap:10px;color:var(--blue);font-weight:700;font-size:14px;margin-bottom:18px}
+.tag::before{content:"";width:28px;height:3px;background:var(--blue)}
+.hero h1{font-size:clamp(36px,5.6vw,60px);line-height:1.15;margin:0 0 22px;font-weight:900;letter-spacing:-1.5px;text-wrap:balance}
+.hero p{font-size:17px;color:var(--sub);margin:0 0 30px;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cta .pri{background:var(--blue);color:#fff}.cta .sec{background:var(--panel);color:var(--ink)}
+.shot{position:relative;background:#fff;border-radius:14px;padding:24px;box-shadow:0 30px 60px -30px rgba(15,23,42,.35)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:490/530;object-fit:contain}
+.shot figcaption{font-size:13px;color:#4b5563;text-align:right;margin-top:6px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:44px}
+.facts div{background:var(--bg);padding:18px 20px}
+.facts b{display:block;font-size:20px;font-weight:900}
+.facts span{font-size:14px;color:var(--sub)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.shot{max-width:420px}}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="top">
+<div class="wrap">
+<div class="hero">
+<div>
+<div class="tag">화성 팔탄 거점 · 매일 납품 · 신속 대응</div>
+<h1>현장 가까이에서, 정품 윤활유를 공급합니다</h1>
+<p>절삭유 · 유압유 · 방청유를 정품 브랜드로 공급합니다. 화성 · 안산 · 인천 · 천안 · 아산까지 매일 납품하며, 소량 · 급한 발주도 신속하게 대응합니다.</p>
+<div class="cta">
+<a class="btn pri" href="#contact">견적 · 샘플 문의</a>
+<a class="btn sec" href="#products">취급 품목 보기</a>
+</div>
+</div>
+<figure class="shot" style="margin:0">
+<img src="drums.jpg" alt="한국하우톤 TECTYL 200L 드럼과 20L 페일">
+<figcaption>한국하우톤 TECTYL 정품 — 200L 드럼 · 20L 페일</figcaption>
+</figure>
+</div>
+<div class="facts">
+<div><b>매일 납품</b><span>화성 · 안산 · 인천 · 천안 · 아산</span></div>
+<div><b>정품 브랜드</b><span>한국하우톤 TECTYL 외 다수</span></div>
+<div><b>서류 원스톱</b><span>MSDS · PDS · 세금계산서 · 월말 마감</span></div>
+</div>
+</div>
+</section>
+
+<style>
+#why{background:var(--panel)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--bg);border-radius:12px;padding:28px;border:1px solid var(--line)}
+.card svg{width:44px;height:44px;color:var(--blue);margin-bottom:14px}
+.card h3{font-size:20px;margin:0 0 8px;font-weight:700}
+.card p{margin:0;color:var(--sub);font-size:15.5px}
+@media(max-width:820px){.why{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="why">
+<div class="wrap">
+<h2>서원루브켐과 거래하면 이런 점이 편합니다</h2>
+<p class="lead">공장 가동을 멈추지 않도록, 가까운 거점에서 빠르게 챙깁니다.</p>
+<div class="why">
+<div class="card">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+<h3>매일 납품하는 공급망</h3>
+<p>화성 · 안산 · 인천 · 천안 · 아산까지 매일 납품합니다. 화성 팔탄 거점에서 소량 · 급한 발주도 신속하게 대응합니다.</p>
+</div>
+<div class="card">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+<h3>현장 조건 맞춤 제안</h3>
+<p>한국하우톤 TECTYL 등 정품 브랜드를 취급하며, 설비 · 공정에 맞는 유종을 함께 검토합니다.</p>
+</div>
+<div class="card">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l4 4v16H6z"/><path d="M15 2v4h4M9 12h7M9 16h7"/></svg>
+<h3>서류까지 원스톱</h3>
+<p>MSDS · PDS 제공, 세금계산서 발행, 월말 마감까지. 서류 부담 없이 거래하실 수 있습니다.</p>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.prod{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,.8fr);gap:20px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+.row h3{margin:0;font-size:19px;color:var(--blue);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;background:var(--panel);color:var(--ink);border:1px solid transparent;border-radius:999px;padding:0 16px;min-height:44px;font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chips button::after{content:"+";font-weight:700;color:var(--blue)}
+.chips button[aria-expanded=true]{background:var(--blue);color:#fff}.chips button[aria-expanded=true]::after{content:"−";color:#fff}
+.chips button:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+.pl{grid-column:1/-1;background:var(--panel);border-radius:10px;padding:18px 20px}
+.pl h4{margin:0 0 10px;font-size:15px;color:var(--blue)}
+.pl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.pl li{background:var(--bg);border-radius:8px;padding:10px 14px;font-weight:700;font-size:15px}
+.pl li span{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+.pl .ask{margin:0;color:var(--sub);font-size:15px}
+.hint{color:var(--sub);font-size:14px;margin:14px 0 0}
+.row .use{color:var(--sub);font-size:15px}
+.row .use b{display:block;color:var(--ink);font-size:13px;font-weight:700;margin-bottom:2px}
+@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr);gap:12px}}
+</style>
+<section class="band" id="products">
+<div class="wrap">
+<h2>주요 취급 품목</h2>
+<p class="lead">가공부터 설비 유지, 보관 · 세척까지 공장에서 쓰는 오일을 한 곳에서 받으실 수 있습니다.</p>
+<div class="prod" id="prod">
+<div class="row"><h3>절삭유</h3><div class="chips"><button type="button" data-k="wsol" aria-expanded="false">수용성 절삭유</button><button type="button" data-k="neat" aria-expanded="false">비수용성(순수) 절삭유</button></div><div class="use"><b>사용 설비</b>CNC · 선반 · 밀링 · 머시닝센터</div><div class="pl" hidden></div></div>
+<div class="row"><h3>유압 · 기계유</h3><div class="chips"><button type="button" data-k="hyd" aria-expanded="false">유압작동유</button><button type="button" data-k="slide" aria-expanded="false">습동유</button><button type="button" data-k="spin" aria-expanded="false">스핀들유</button></div><div class="use"><b>사용 설비</b>공작기계 · 유압설비 · 프레스</div><div class="pl" hidden></div></div>
+<div class="row"><h3>방청 · 특수유</h3><div class="chips"><button type="button" data-k="rust" aria-expanded="false">방청유</button><button type="button" data-k="clean" aria-expanded="false">세척유</button><button type="button" data-k="press" aria-expanded="false">프레스유</button><button type="button" data-k="grease" aria-expanded="false">특수그리스</button></div><div class="use"><b>사용 공정</b>보관 · 세척 · 가공 전 공정</div><div class="pl" hidden></div></div>
+</div>
+<p class="hint">품목을 누르면 대표 제품명이 나옵니다. 목록에 없는 제품도 문의해 주세요.</p>
+</div>
+</div>
+</section>
+
+<style>
+#brands{background:var(--navy);color:#fff}
+#brands h2{color:#fff}#brands .lead{color:#cbd5e1}
+.brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#273246;border:1px solid #273246;border-radius:12px;overflow:hidden}
+.brands div{background:var(--navy);padding:26px 24px;font-size:19px;font-weight:700}
+.brands .main{background:#1d4ed8}
+.brands small{display:block;font-size:13px;font-weight:400;color:#cbd5e1;margin-top:2px}
+.brands .main small{color:#dbe4ff}
+.more{color:#cbd5e1;margin-top:16px;font-size:15px}
+@media(max-width:700px){.brands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="brands">
+<div class="wrap">
+<h2>취급 브랜드</h2>
+<p class="lead">한국하우톤 공식 대리점으로 TECTYL을 공급하며, 현장에서 쓰던 브랜드도 함께 받아 드립니다.</p>
+<div class="brands">
+<div class="main">한국하우톤 TECTYL<small>공식 대리점</small></div>
+<div>에이팩루브</div>
+<div>에펠유화</div>
+<div>유니버셜오일</div>
+<div>모빌 <small>Mobil</small></div>
+<div>쉘 <small>Shell</small></div>
+</div>
+<p class="more">이 밖에도 다수 브랜드를 취급합니다. 쓰시는 제품명을 알려 주시면 확인해 드립니다.</p>
+</div>
+</section>
+
+<style>
+.area{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.map{background:var(--panel);border-radius:14px;padding:12px}
+.map svg{display:block;width:100%;height:auto}
+.map .rt{stroke:var(--blue);stroke-width:2.5;stroke-dasharray:6 6;fill:none}
+.map .city{fill:var(--bg);stroke:var(--blue);stroke-width:3}
+.map .hub{fill:var(--blue)}
+.map text{fill:var(--ink);font:700 17px 'Noto Sans KR',sans-serif}
+.map .hubt{font-size:19px;font-weight:900}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:500}
+.list li span{color:var(--sub);font-size:14px;font-weight:400}
+@media(max-width:820px){.area{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="area">
+<div class="wrap">
+<h2>납품 지역</h2>
+<p class="lead">화성 팔탄 거점에서 경기 서남부와 충남 북부 산업단지까지 매일 다닙니다.</p>
+<div class="area">
+<div class="map" role="img" aria-label="화성 팔탄 거점에서 인천, 안산, 천안, 아산으로 이어지는 납품 노선도">
+<svg viewBox="0 0 520 420" aria-hidden="true">
+<path class="rt" d="M250 190 C 210 140, 150 90, 110 60"/>
+<path class="rt" d="M250 190 C 220 160, 200 140, 170 125"/>
+<path class="rt" d="M250 190 C 300 250, 350 300, 390 345"/>
+<path class="rt" d="M250 190 C 260 260, 270 310, 285 360"/>
+<circle class="city" cx="110" cy="60" r="11"/><text x="132" y="66">인천</text>
+<circle class="city" cx="170" cy="125" r="11"/><text x="80" y="131">안산</text>
+<circle class="city" cx="390" cy="345" r="11"/><text x="412" y="351">천안</text>
+<circle class="city" cx="285" cy="360" r="11"/><text x="200" y="366">아산</text>
+<circle class="hub" cx="250" cy="190" r="22" opacity=".18"/><circle class="hub" cx="250" cy="190" r="12"/>
+<text class="hubt" x="280" y="186">화성 팔탄</text><text x="280" y="210" style="font-weight:400;font-size:14px">서원루브켐 거점</text>
+</svg>
+</div>
+<div>
+<ul class="list">
+<li>화성 <span>거점 · 팔탄면</span></li>
+<li>안산 <span>매일 납품</span></li>
+<li>인천 <span>매일 납품</span></li>
+<li>천안 <span>매일 납품</span></li>
+<li>아산 <span>매일 납품</span></li>
+</ul>
+<p style="color:var(--sub);font-size:14px;margin:14px 0 0">노선도는 위치를 간단히 나타낸 그림입니다. 그 밖의 지역은 전화로 문의해 주세요.</p>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+#contact{background:var(--panel)}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+form{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:26px;display:grid;gap:16px}
+label{font-size:14px;font-weight:700;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:48px}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.out{display:none;background:var(--panel);border-radius:8px;padding:14px;white-space:pre-wrap;font-size:15px}
+.out.on{display:block}
+.msg{font-size:14px;color:var(--blue);min-height:20px;margin:0}
+.info{display:grid;gap:4px}
+.info .who{font-size:15px;color:var(--sub)}
+.info .name{font-size:30px;font-weight:900;margin-bottom:12px}
+.info dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px 12px;margin:0}
+.info dt{color:var(--sub);font-size:14px;padding-top:3px}
+.info dd{margin:0;font-weight:700;font-size:18px}
+.info dd.big{font-size:24px}
+.info dd a{color:var(--ink);text-decoration:none}
+@media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact">
+<div class="wrap">
+<h2>견적 · 샘플 · MSDS 문의</h2>
+<p class="lead">아래 내용을 채우고 버튼을 누르면 문의글이 담긴 문자 창이 바로 열립니다.</p>
+<div class="ct">
+<form id="f" novalidate>
+<div class="two">
+<label for="co">회사명<input id="co" autocomplete="organization" placeholder="예: ○○정밀"></label>
+<label for="nm">담당자 · 연락처<input id="nm" placeholder="예: 홍길동 010-0000-0000"></label>
+</div>
+<div class="two">
+<label for="kind">문의 품목<select id="kind"><option>절삭유</option><option>유압 · 기계유</option><option>방청 · 특수유</option><option>기타</option></select></label>
+<label for="req">요청 사항<select id="req"><option>견적</option><option>샘플</option><option>MSDS · PDS</option><option>정기 납품 상담</option></select></label>
+</div>
+<label for="memo">내용<textarea id="memo" placeholder="사용 중인 제품명, 수량(드럼 · 페일), 설비 등을 적어 주세요"></textarea></label>
+<button class="btn" type="submit" style="background:var(--blue);color:#fff">문의글 정리하기</button>
+<div class="out" id="out" aria-live="polite"></div>
+<div id="acts" style="display:none;gap:10px;flex-wrap:wrap">
+<a class="btn" id="sms" href="sms:01085539500" style="background:var(--blue);color:#fff;flex:1 1 180px">문자로 바로 보내기</a>
+<button class="btn" type="button" id="cp" style="background:var(--navy);color:#fff;flex:1 1 140px">문의글 복사</button>
+</div>
+<p class="msg" id="msg" aria-live="polite"></p>
+</form>
+<div class="info">
+<div class="who">담당</div>
+<div class="name">임서영 실장</div>
+<dl>
+<dt>H.P.</dt><dd class="big"><a href="tel:010-8553-9500">010-8553-9500</a></dd>
+<dt>TEL</dt><dd class="big"><a href="tel:031-8059-5140">031-8059-5140</a></dd>
+<dt>FAX</dt><dd>031-8059-7833</dd>
+<dt>E-mail</dt><dd><a href="mailto:mik4860@naver.com">mik4860@naver.com</a></dd>
+<dt>주소</dt><dd style="font-weight:500;font-size:16px">경기도 화성시 만세구 팔탄면 칙골길 55, 2동</dd>
+</dl>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+footer{background:var(--navy);color:#cbd5e1;padding:36px max(5vw,16px);border-top:3px solid #1d4ed8}
+.ft{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px}
+.ft b{color:#fff;font-size:20px;font-weight:900;display:block}
+</style>
+<footer>
+<div class="ft">
+<div><b>서원루브켐</b>한국하우톤 공식 대리점 · 산업용 윤활유 · 절삭유 전문 유통</div>
+<div>경기도 화성시 만세구 팔탄면 칙골길 55, 2동<br>TEL 031-8059-5140 · FAX 031-8059-7833</div>
+</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const P={
+wsol:{t:'수용성 절삭유',l:[['TECTYL COOL 290','한국하우톤 · 반합성 절·연삭유'],['TECTYL COOL 371','한국하우톤'],['TECTYL COOL 482','한국하우톤']]},
+neat:{t:'비수용성(순수) 절삭유',l:[['TECTYL CUT 424','한국하우톤'],['TECTYL CUT 012P','한국하우톤']]},
+hyd:{t:'유압작동유',l:[['TECTYL POWER 32 · 46 · 68','한국하우톤'],['TECTYL Hydro Syn 46','한국하우톤 · 생분해성 유압유'],['Mobil DTE 24 · 25 · 26','모빌'],['Shell Tellus S2 M 32 · 46 · 68','쉘']]},
+slide:{t:'습동유',l:[['Shell Tonna S2 M 32 · 68','쉘']]},
+spin:{t:'스핀들유',l:[]},
+rust:{t:'방청유',l:[['TECTYL RP 200','한국하우톤'],['TECTYL 502C','한국하우톤 · 옥내외 장기 방청'],['TECTYL 121B','한국하우톤 · 차량 하부 · 옥외 장기 방청']]},
+clean:{t:'세척유',l:[['TECTYL CLEAN 235','한국하우톤 · 수용성 세척제']]},
+press:{t:'프레스유',l:[]},
+grease:{t:'특수그리스',l:[]}
+};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('prod').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-k]');if(!b)return;
+  const row=b.closest('.row'),pl=row.querySelector('.pl'),open=b.getAttribute('aria-expanded')==='true';
+  row.querySelectorAll('button[data-k]').forEach(x=>x.setAttribute('aria-expanded','false'));
+  if(open){pl.hidden=true;return}
+  const d=P[b.dataset.k];b.setAttribute('aria-expanded','true');
+  pl.innerHTML='<h4>'+esc(d.t)+'</h4>'+(d.l.length?'<ul>'+d.l.map(([n,m])=>'<li>'+esc(n)+'<span>'+esc(m)+'</span></li>').join('')+'</ul>':'<p class="ask">현장 설비에 맞는 제품을 골라 드립니다. 010-8553-9500으로 문의해 주세요.</p>');
+  pl.hidden=false;
+});
+
+let text='';
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const co=$('co').value.trim(),nm=$('nm').value.trim(),memo=$('memo').value.trim();
+  text='[서원루브켐 문의]\n회사: '+(co||'-')+'\n담당: '+(nm||'-')+'\n품목: '+$('kind').value+'\n요청: '+$('req').value+'\n내용: '+(memo||'-');
+  $('out').textContent=text;$('out').classList.add('on');$('acts').style.display='flex';
+  $('sms').href='sms:01085539500?&body='+encodeURIComponent(text);
+  $('msg').textContent='\'문자로 바로 보내기\'를 누르면 문자 앱이 열립니다. 안 열리면 복사해서 010-8553-9500으로 보내 주세요.';
+});
+$('cp').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(text);$('msg').textContent='복사했습니다. 010-8553-9500으로 문자 보내 주세요.';}
+  catch(err){$('msg').textContent='복사가 막혀 있습니다. 위 글을 길게 눌러 직접 복사해 주세요.';}
+});
+}
+</script>
+</body>
+</html>
