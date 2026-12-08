@@ -319,7 +319,7 @@ const P={
 wsol:{t:'수용성 절삭유',l:[['TECTYL COOL 290','한국하우톤 · 반합성 절·연삭유'],['TECTYL COOL 371','한국하우톤'],['TECTYL COOL 482','한국하우톤']]},
 neat:{t:'비수용성(순수) 절삭유',l:[['TECTYL CUT 424','한국하우톤'],['TECTYL CUT 012P','한국하우톤']]},
 hyd:{t:'유압작동유',l:[['TECTYL POWER 32 · 46 · 68','한국하우톤'],['TECTYL Hydro Syn 46','한국하우톤 · 생분해성 유압유'],['Mobil DTE 24 · 25 · 26','모빌'],['Shell Tellus S2 M 32 · 46 · 68','쉘']]},
-slide:{t:'습동유',l:[['Shell Tonna S2 M 32 · 68','쉘']]},
+slide:{t:'습동유',l:[['TECTYL WL 68A','한국하우톤'],['WAYLUBE 68S','에이팩루브'],['Shell Tonna S2 M 32 · 68','쉘']]},
 spin:{t:'스핀들유',l:[]},
 rust:{t:'방청유',l:[['TECTYL RP 200','한국하우톤'],['TECTYL 502C','한국하우톤 · 옥내외 장기 방청'],['TECTYL 121B','한국하우톤 · 차량 하부 · 옥외 장기 방청']]},
 clean:{t:'세척유',l:[['TECTYL CLEAN 235','한국하우톤 · 수용성 세척제']]},
@@ -333,7 +333,7 @@ document.getElementById('prod').addEventListener('click',e=>{
   row.querySelectorAll('button[data-k]').forEach(x=>x.setAttribute('aria-expanded','false'));
   if(open){pl.hidden=true;return}
   const d=P[b.dataset.k];b.setAttribute('aria-expanded','true');
-  pl.innerHTML='<h4>'+esc(d.t)+'</h4>'+(d.l.length?'<ul>'+d.l.map(([n,m])=>'<li>'+esc(n)+'<span>'+esc(m)+'</span></li>').join('')+'</ul>':'<p class="ask">현장 설비에 맞는 제품을 골라 드립니다. 010-8553-9500으로 문의해 주세요.</p>');
+  pl.innerHTML='<h4>'+esc(d.t)+'</h4>'+(d.l.length?'<ul>'+d.l.map(([n,m])=>'<li>'+esc(n)+'<span>'+esc(m)+'</span></li>').join('')+'</ul><p class="ask">이외 다수 취급 · 현장 설비에 맞는 제품을 골라 드립니다. 010-8553-9500으로 문의해 주세요.</p>':'<p class="ask">현장 설비에 맞는 제품을 골라 드립니다. 010-8553-9500으로 문의해 주세요.</p>');
   pl.hidden=false;
 });
 
